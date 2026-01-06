@@ -37,7 +37,7 @@ export default function AboutMe() {
           transition={{ delay: 1.25, duration: 2 }}
 
         >
-          Hi! I’m Viraj, a student at the University of Chicago, passionate about programming and math, and interested in pursuing a career in research. 
+          Hi! I’m Viraj, a student at the University of Chicago studying Computational and Applied Math. I am passionate about both programming and math and interested in pursuing a career in tech in the future. 
           <br></br><br></br>
           I have experience working on problems in computational geometry, and image denoising. Currently, my research interests lie in optimization and algorithmic mechanism design.
         </motion.p>
