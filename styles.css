@@ -14,3 +14,44 @@ h1 {
 h2 {
     margin-top: 0;
 }
+
+.photos {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;   /* bottoms line up */
+    gap: 24px;
+    margin: 10px 0 24px;
+}
+
+.photos img {
+    height: 220px;
+    width: auto;
+}
+
+.photos .face {
+    width: 220px;
+    object-fit: cover;       /* crops the photo to fill the frame instead of stretching it */
+    border-radius: 12px;      /* circle; use 12px for a rounded square */
+}
+
+@media (max-width: 500px) {
+    .photos img { height: 150px; }
+    .photos .face { width: 150px; }
+}
+
+h1.with-mii {
+    position: relative;
+    width: fit-content;      /* the h1 box is only as wide as the word */
+    margin-left: auto;
+    margin-right: auto;      /* centers that box */
+}
+
+.title-mii {
+    position: absolute;
+    left: 100%;              /* starts right where the word ends */
+    top: 50%;
+    transform: translateY(-50%);  /* vertically centered on the title */
+    height: 120px;
+    margin-left: 12px;       /* gap between the word and the Mii */
+}
+
