@@ -1,0 +1,60 @@
+/* ==========================================================
+   page.css — layout and typography for content pages
+   (About Me, Writing, etc.). Used both when a page file is
+   opened directly and when it is shown inside the menu.
+   ========================================================== */
+
+body.page-body { background: #fff; }
+
+/* Colored header bar. Each page sets --c1 / --c2 on it. */
+.phead {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; align-items: center; gap: 16px;
+  padding: 14px clamp(16px, 4vw, 40px);
+  color: #fff;
+  background: linear-gradient(160deg, var(--c1, #5ec8f2), var(--c2, #1d8fd8));
+}
+.phead h1 { margin: 0; color: #fff; font-size: clamp(26px, 4vw, 36px); }
+.phead svg { width: 44px; height: auto; }
+.phead .back {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  padding: 10px 20px; border-radius: 99px;
+  border: 3px solid rgba(255, 255, 255, .6); background: rgba(255, 255, 255, .18);
+  color: #fff; font-weight: 800; text-decoration: none;
+}
+.phead .back:hover, .phead .back:focus-visible { background: rgba(255, 255, 255, .32); }
+
+/* Page content: readable column with good typography */
+.content { max-width: 720px; margin: 0 auto; padding: 48px 24px 96px; font-size: 17px; }
+.content h2 { font-size: 28px; margin: 1.6em 0 .4em; }
+.content h3 { font-size: 21px; margin: 1.4em 0 .3em; }
+.content p, .content ul, .content ol { margin: 0 0 1em; }
+.content img { max-width: 100%; height: auto; border-radius: 14px; }
+.content blockquote { margin: 1.2em 0; padding: 4px 20px; border-left: 4px solid var(--blue); color: var(--soft); }
+
+/* Placeholder box for unfinished pages */
+.blank {
+  min-height: 46vh; display: grid; place-items: center; text-align: center; padding: 24px;
+  border: 3px dashed var(--line); border-radius: var(--radius);
+  color: var(--soft); font-weight: 800;
+}
+
+/* List of posts (used on the Writing page) */
+.post-list { list-style: none; padding: 0; }
+.post-list li { padding: 14px 0; border-bottom: 2px solid #eceef1; }
+.post-list a { font-weight: 800; font-size: 19px; text-decoration: none; }
+.post-list time { display: block; color: var(--soft); font-size: 14px; }
+
+/* Pictures on pages.
+   .mii        = a picture of your Mii, centered
+   .mii.right  = floats to the right with text wrapping around it
+   .mii.left   = floats to the left */
+.content .mii { display: block; margin: 0 auto 24px; height: 300px; width: auto; border-radius: 0; }
+.content .mii.right { float: right; margin: 0 0 16px 24px; height: 260px; }
+.content .mii.left  { float: left;  margin: 0 24px 16px 0; height: 260px; }
+.content::after { content: ""; display: block; clear: both; }
+@media (max-width: 540px) { .content .mii.right, .content .mii.left { float: none; margin: 0 auto 20px; } }
+
+/* Images side by side: wrap them in <div class="pair"> */
+.content .pair { display: flex; justify-content: center; align-items: flex-end; flex-wrap: wrap; gap: 24px; margin-bottom: 24px; }
+.content .pair img { height: 260px; width: auto; margin: 0; }

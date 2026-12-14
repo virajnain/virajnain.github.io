@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Viraj Nain</title>
+  <meta name="claude:search" content="A personal website styled like a game console's home menu: a grid of rounded channel tiles on a light striped background, with a clock and date in a curved footer. Each tile zooms into a channel screen, then opens a page for About me, Projects, Writing, Contact, LinkedIn, Music or Recent reads. A relaxed synthesized background tune and soft click sounds play, with buttons to switch them off.">
+  <meta name="description" content="Viraj Nain — personal website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/page.css">
+</head>
+<body data-site-name="Viraj Nain">
+
+  <!-- Start screen (needed so the browser allows sound) -->
+  <div id="splash" role="button" tabindex="0" aria-label="Enter the site">
+    <div>
+      <h1>Viraj Nain</h1>
+      <p>Personal Website</p>
+      <div class="press"><span class="dot">●</span>Click anywhere to begin</div>
+    </div>
+  </div>
+
+  <!-- Channel grid (tiles are built by js/menu.js from js/channels.js) -->
+  <main id="menu">
+    <div class="top"><b><img class="mii-wave" src="images/mii-waving.gif" alt="">Viraj Nain</b><span>Personal channel menu</span></div>
+    <div class="grid" id="grid" role="list"></div>
+  </main>
+
+  <!-- Footer: music toggle, clock, sound-effects toggle -->
+  <footer>
+    <svg class="shape" viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 18 Q0 0 22 0 H170 Q225 0 248 44 Q262 66 300 66 H700 Q738 66 752 44 Q775 0 830 0 H978 Q1000 0 1000 18 V160 H0Z"
+            fill="#e8eaed" stroke="#3db5e6" stroke-width="3" vector-effect="non-scaling-stroke"/>
+    </svg>
+
+    <button class="round" id="musicBtn" aria-pressed="true" aria-label="Background music">
+      <svg viewBox="0 0 24 24" fill="#0d8fd1"><circle cx="6.5" cy="17.5" r="3"/><circle cx="17.5" cy="15.3" r="3"/><rect x="8" y="5" width="2" height="12.5"/><rect x="19" y="3" width="2" height="12.3"/><path d="M8 5l13-2.5v2.4L8 7.4z"/></svg>
+      <small>Music</small>
+    </button>
+
+    <div class="clock"><div class="t" id="time">12<i>:</i>00</div><div class="d" id="date"></div></div>
+
+    <button class="round" id="sfxBtn" aria-pressed="true" aria-label="Sound effects">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0d8fd1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#0d8fd1"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+      <small>Sounds</small>
+    </button>
+  </footer>
+
+  <!-- Channel screen that zooms out of a tile -->
+  <div id="ch" hidden>
+    <div class="banner" id="banner"></div>
+    <div class="bar">
+      <button class="pill" id="menuBtn">Menu</button>
+      <button class="pill" id="startBtn">Start</button>
+    </div>
+  </div>
+
+  <!-- A page file from pages/ is shown here -->
+  <section id="page" hidden aria-live="polite"></section>
+
+  <script src="js/channels.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>

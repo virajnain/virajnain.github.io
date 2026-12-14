@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Post title · Viraj Nain</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap">
+  <link rel="stylesheet" href="../../../css/base.css">
+  <link rel="stylesheet" href="../../../css/page.css">
+  <script>
+    // Opened directly? Show this page inside the menu instead, so the music keeps playing.
+    (function () {
+      var p = location.pathname, i = p.indexOf('/pages/');
+      if (location.protocol.indexOf('http') === 0 && i >= 0 && location.search.indexOf('direct') < 0)
+        location.replace(p.slice(0, i + 1) + 'index.html#' + p.slice(i + 1));
+    })();
+  </script>
+</head>
+<body class="page-body">
+  <!-- This header shows only when the file is opened directly.
+       From the menu, the menu draws its own header. -->
+  <header class="phead" style="--c1:#ffb54a;--c2:#ee7b1c">
+    <h1>Post title</h1>
+    <a class="back" href="../index.html">◀ Writing</a>
+  </header>
+
+  <!-- Everything inside <main class="content"> is the page. -->
+  <main class="content">
+    <!-- Copy this file to make a new post, e.g. posts/my-post.html,
+         then link it from pages/writing/index.html. -->
+    <h2>Post title</h2>
+    <p><time>Month Year</time></p>
+    <p>Start writing here.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,58 @@
+/* ==========================================================
+   base.css — shared design tokens, type and resets.
+   Every page on the site loads this file first.
+   ========================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Colors */
+  --bg: #f3f4f6;
+  --ink: #4a4f57;        /* body text */
+  --ink-strong: #3d434b; /* headings */
+  --soft: #8c929b;       /* secondary text */
+  --line: #c8cdd4;       /* borders */
+  --blue: #34b6e8;       /* highlight / focus */
+  --blue-dark: #0d8fd1;
+  --panel: #e7e9ec;      /* footer + button bar */
+
+  /* Type */
+  --font: Nunito, ui-rounded, system-ui, sans-serif;
+  --radius: 20px;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 16px/1.55 var(--font);
+  background: var(--bg) repeating-linear-gradient(180deg, #fff 0 3px, #eef0f3 3px 6px);
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3 { color: var(--ink-strong); font-weight: 900; line-height: 1.1; }
+a { color: var(--blue-dark); }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+/* Rounded pill button (Menu / Start / Back) */
+.pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 12px 28px;
+  border-radius: 99px; border: 3px solid #cfd4da;
+  background: linear-gradient(#fff, #eef0f2);
+  color: #5a6069; font-weight: 900; font-size: 18px; text-decoration: none;
+  box-shadow: 0 4px 10px rgba(60, 70, 90, .12);
+  transition: border-color .15s, transform .15s, color .15s;
+}
+.pill:hover, .pill:focus-visible { border-color: var(--blue); color: var(--blue-dark); transform: scale(1.05); }
+
+@keyframes bob { 50% { transform: translateY(-5px) rotate(-3deg); } }
+@keyframes fadein { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

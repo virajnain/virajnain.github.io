@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Me · Viraj Nain</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/page.css">
+  <script>
+    // Opened directly? Show this page inside the menu instead, so the music keeps playing.
+    (function () {
+      var p = location.pathname, i = p.indexOf('/pages/');
+      if (location.protocol.indexOf('http') === 0 && i >= 0 && location.search.indexOf('direct') < 0)
+        location.replace(p.slice(0, i + 1) + 'index.html#' + p.slice(i + 1));
+    })();
+  </script>
+</head>
+<body class="page-body">
+  <!-- This header shows only when the file is opened directly.
+       From the menu, the menu draws its own header. -->
+  <header class="phead" style="--c1:#5ec8f2;--c2:#1d8fd8">
+    <h1>About Me</h1>
+    <a class="back" href="../../index.html">◀ Menu</a>
+  </header>
+
+  <!-- Everything inside <main class="content"> is the page. -->
+  <main class="content">
+    <main class = "blank">
+      <div class="pair">
+        <img src="../../../assets/face.jpg" alt="Me">
+        <img class="mii" src="../../images/mii.png" alt="My Mii">
+      </div>
+      <p>Hi, I'm Viraj. I'm a math major at the University of Chicago.</p>
+
+      <p>I'm broadly interested in math (of course), philosophy, AI safety, and <a href="https://www.lesswrong.com/s/NBDFAKt3GbFwnwzQF" target="_blank">becoming more rational</a>. My favorite classes I've taken thus far have been intro to modeling, calculus on manifolds, and abstract algebra.</p>
+      <p>I have some experience programming and doing math research. Also, I'm currently a lead organizer for <a href="https://uchicagoea.org/">UChicago Effective Altruism</a>.</p>
+    </main>
+  </main>
+</body>
+</html>
