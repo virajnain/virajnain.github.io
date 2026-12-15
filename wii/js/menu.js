@@ -11,7 +11,7 @@
 
   const grid = $('grid'), menu = $('menu'), splash = $('splash');
   const chEl = $('ch'), banner = $('banner'), page = $('page');
-  const musicBtn = $('musicBtn'), sfxBtn = $('sfxBtn');
+  const homeBtn = $('homeBtn'), sfxBtn = $('sfxBtn');
 
   /* ---------- Build the grid ---------- */
   const cells = [...channels, ...Array(Math.max(0, slots - channels.length)).fill(null)];
@@ -23,22 +23,32 @@
   ).join('');
   const tiles = [...grid.querySelectorAll('button.tile')];
 
-  /* ---------- Toggles ---------- */
-  function paintToggles() {
-    musicBtn.classList.toggle('off', !Sound.musicOn);
-    musicBtn.setAttribute('aria-pressed', Sound.musicOn);
-    musicBtn.querySelector('small').textContent = Sound.musicOn ? 'Music on' : 'Music off';
-    sfxBtn.classList.toggle('off', !Sound.sfxOn);
-    sfxBtn.setAttribute('aria-pressed', Sound.sfxOn);
-    sfxBtn.querySelector('small').textContent = Sound.sfxOn ? 'Sounds on' : 'Sounds off';
+    /* ---------- Footer buttons ---------- */
+  // Right button: one switch for music and sound effects together
+  if (Sound.musicOn !== Sound.sfxOn) { Sound.setSfx(true); Sound.setMusic(true); } // tidy up old settings
+
+  function paintSound() {
+    const on = Sound.sfxOn;
+    sfxBtn.classList.toggle('off', !on);
+    sfxBtn.setAttribute('aria-pressed', on);
+    sfxBtn.querySelector('small').textContent = on ? 'Sound on' : 'Sound off';
   }
-  musicBtn.addEventListener('click', () => {
-    Sound.init(); Sound.setMusic(!Sound.musicOn); Sound.play('toggle'); paintToggles();
-  });
   sfxBtn.addEventListener('click', () => {
-    Sound.init(); Sound.setSfx(!Sound.sfxOn); Sound.play('toggle'); paintToggles();
+    Sound.init();
+    const on = !Sound.sfxOn;
+    Sound.setSfx(on);
+    Sound.setMusic(on);
+    if (on) Sound.play('toggle');
+    paintSound();
   });
-  paintToggles();
+  paintSound();
+
+  // Left button: back to the main site, with the "back" sound first
+  homeBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    Sound.play('back');
+    setTimeout(() => { location.href = homeBtn.href; }, 250);
+  });
 
   // Hover tick on every button outside the grid
   document.addEventListener('mouseover', (e) => {
